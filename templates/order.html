@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order</title>
+<style>
+body {
+  background:#fdf6f0;
+  font-family: Arial;
+}
+.box {
+  background:white;
+  padding:30px;
+  width:350px;
+  margin:60px auto;
+  border-radius:12px;
+  box-shadow:0 0 12px rgba(0,0,0,0.2);
+}
+button {
+  background:#ff6347;
+  color:white;
+  border:none;
+  padding:10px;
+  width:100%;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2>Confirm Order</h2>
+<p><b>Item:</b> {{ item }}</p>
+
+<form method="post">
+<textarea name="address" placeholder="Delivery Address" required></textarea><br><br>
+
+<input type="radio" name="payment" value="Cash on Delivery" required> COD<br>
+<input type="radio" name="payment" value="Online Payment"> Online Payment<br><br>
+
+<div id="upi" style="display:none;">
+<p>UPI ID: <b>kiransangeetham@upi</b></p>
+<img src="/static/images/qr code.jpeg" width="180">
+</div><br>
+
+<button>Place Order</button>
+</form>
+</div>
+
+<script>
+document.querySelectorAll("input[name='payment']").forEach(r => {
+  r.onclick = () => {
+    document.getElementById("upi").style.display =
+      r.value === "Online Payment" ? "block" : "none";
+  }
+});
+</script>
+
+</body>
+</html>

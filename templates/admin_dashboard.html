@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<style>
+body {
+  font-family:Arial;
+  background:#f5f5f5;
+}
+table {
+  width:95%;
+  margin:20px auto;
+  border-collapse:collapse;
+  background:white;
+}
+th, td {
+  border:1px solid #ccc;
+  padding:10px;
+  text-align:center;
+}
+th {
+  background:#ff6347;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h2 style="text-align:center;">📦 Orders</h2>
+
+<table>
+<tr>
+  <th>Name</th>
+  <th>Phone</th>
+  <th>Item</th>
+  <th>Address</th>
+  <th>Payment</th>
+  <th>Time</th>
+</tr>
+
+{% for o in orders %}
+<tr>
+  <td>{{ o[1] }}</td>
+  <td>{{ o[2] }}</td>
+  <td>{{ o[3] }}</td>
+  <td>{{ o[4] }}</td>
+  <td>{{ o[5] }}</td>
+  <td>{{ o[6] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
